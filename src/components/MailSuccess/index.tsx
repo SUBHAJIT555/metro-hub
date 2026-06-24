@@ -1,31 +1,35 @@
 import React from "react";
 import Breadcrumb from "../Common/Breadcrumb";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 const MailSuccess = () => {
   return (
     <>
-      <Breadcrumb title={"MailSuccess"} pages={["MailSuccess"]} />
-      <section className="overflow-hidden py-20 bg-gray-2">
+      <Breadcrumb title={"Order Confirmed"} pages={["order confirmed"]} />
+      <section className="overflow-hidden py-20 bg-[var(--brutal-bg)] border-t-4 border-[var(--brutal-border-color)]">
         <div className="max-w-[1170px] w-full mx-auto px-4 sm:px-8 xl:px-0">
-          <div className="bg-white rounded-xl shadow-1 px-4 py-10 sm:py-15 lg:py-20 xl:py-25">
-            <div className="text-center">
-              <h2 className="font-bold text-blue text-4xl lg:text-[45px] lg:leading-[57px] mb-5">
-                Successful!
+          <div className="bg-white rounded-xl border-[3px] border-[var(--brutal-border-color)] brutal-box-lg px-4 py-10 sm:py-15 lg:py-20">
+            <div className="text-center max-w-[560px] mx-auto">
+              <h2 className="font-black text-[var(--brutal-primary)] text-4xl lg:text-[45px] lg:leading-[57px] mb-5 uppercase tracking-tight">
+                Order Confirmed!
               </h2>
 
-              <h3 className="font-medium text-dark text-xl sm:text-2xl mb-3">
-                Your message sent successfully
+              <h3 className="font-black text-[var(--brutal-black)] text-xl sm:text-2xl mb-3">
+                Thank you for shopping with {siteConfig.brand.name}
               </h3>
 
-              <p className="max-w-[491px] w-full mx-auto mb-7.5">
-                Thank you so much for your message. We check e-mail frequently
-                and will try our best to respond to your inquiry.
+              <p className="text-[var(--brutal-black)]/80 font-medium mb-7.5">
+                Your order has been received. We will process it shortly and keep you updated by email.
+                For any questions, contact us at{" "}
+                <a href={`mailto:${siteConfig.brand.email}`} className="font-bold text-[var(--brutal-primary)] hover:underline">
+                  {siteConfig.brand.email}
+                </a>.
               </p>
 
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 font-medium text-white bg-blue py-3 px-6 rounded-md ease-out duration-200 hover:bg-blue-dark"
+                className="inline-flex items-center gap-2 font-black text-[var(--brutal-black)] bg-[var(--brutal-yellow)] border-2 border-[var(--brutal-border-color)] py-3 px-6 rounded-xl brutal-btn hover:bg-[var(--brutal-primary)]"
               >
                 <svg
                   className="fill-current"

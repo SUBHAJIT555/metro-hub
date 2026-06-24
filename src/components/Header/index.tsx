@@ -140,10 +140,15 @@ const Header = () => {
           className={`flex flex-col lg:flex-row gap-5 items-end lg:items-center xl:justify-between ease-out duration-200 ${stickyMenu ? "py-3" : "py-5"}`}
         >
           <div className="xl:w-auto flex-col sm:flex-row w-full flex sm:justify-between sm:items-center gap-5 sm:gap-10">
-            <Link className="flex-shrink-0 flex items-center gap-2" href="/">
-              <span className="text-xl sm:text-2xl font-black tracking-tight text-[var(--brutal-black)]">
-                METRO <span className="text-[var(--brutal-primary)]">HUB</span>
-              </span>
+            <Link className="flex-shrink-0" href="/">
+              <Image
+                src="/images/logo/logo.svg"
+                alt="Metro Hub"
+                width={180}
+                height={40}
+                priority
+                className="h-8 sm:h-9 w-auto"
+              />
             </Link>
 
             <div className="max-w-[475px] w-full header-search" ref={searchRef}>

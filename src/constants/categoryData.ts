@@ -36,19 +36,19 @@ const data = [
     img: "/images/categoriesImages/Stationery.webp",
   },
   {
-    title: "Men's Weare",
+    title: "Men's Wear",
     slug: "men-s-weare",
     id: 7,
     img: "/images/categoriesImages/MensWear.webp",
   },
   {
-    title: "WoMen's Weare",
+    title: "Women's Wear",
     slug: "women-s-weare",
     id: 8,
     img: "/images/categoriesImages/WomensWear.webp",
   },
   {
-    title: "Kids's Ware",
+    title: "Kids' Wear",
     slug: "kids-s-ware",
     id: 9,
     img: "/images/categoriesImages/KidsWear.webp",

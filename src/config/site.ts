@@ -1,22 +1,18 @@
 export const siteConfig = {
+  url: "https://metro-hub.com",
   brand: {
     name: "Metro Hub",
     domain: "metro-hub.com",
-    email: {
-      support: "support@metro-hub.com",
-      privacy: "privacy@metro-hub.com",
-      legal: "legal@metro-hub.com",
-      general: "info@metro-hub.com",
-    },
+    email: "info@metro-hub.com",
     phone: "+91 98765 43210",
     address: {
-      street: "4517 Washington Ave.",
-      city: "Manchester",
-      state: "Kentucky",
-      zip: "39495",
-      full: "4517 Washington Ave., Manchester, Kentucky 39495",
-      location: "711-2880 Nulla St.",
+      street: "Shop 14, Orion Trade Centre",
+      city: "Mumbai",
+      state: "Maharashtra",
+      zip: "400053",
+      full: "Shop 14, Orion Trade Centre, Andheri East, Mumbai, Maharashtra 400053, India",
+      location: "Andheri East, Mumbai, India",
     },
-    businessHours: "Mon - Sat: 9 AM - 5 PM",
+    businessHours: "Mon - Sat: 9 AM - 6 PM IST",
   },
 } as const;
