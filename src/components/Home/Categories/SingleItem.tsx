@@ -7,7 +7,13 @@ const SingleItem = ({ item }: { item: Category }) => {
   return (
     <Link href={`/shop?category=${item.slug}`} className="group flex flex-col items-center">
       <div className="max-w-[130px] w-full h-32.5 rounded-xl flex items-center justify-center mb-4 border-[3px] border-[var(--brutal-border-color)] bg-white my-4 brutal-box group-hover:bg-[var(--brutal-yellow)] group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:shadow-none transition-all">
-        <Image src={item.img} alt="Category" width={82} height={62} />
+        <Image
+          src={item.img}
+          alt={item.title}
+          width={82}
+          height={62}
+          className="object-contain w-20 h-20"
+        />
       </div>
       <div className="flex justify-center">
         <h3 className="inline-block font-black text-center text-[var(--brutal-black)] group-hover:underline">

@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactSchema, type ContactFormData } from "@/lib/schemas";
+import { submitToApi } from "@/lib/submit-api";
 
 const Contact = () => {
   const [submitting, setSubmitting] = useState(false);
@@ -26,25 +27,19 @@ const Contact = () => {
     setSuccess(false);
 
     try {
-      const formData = new FormData();
-      formData.append("formType", "contact");
-      formData.append("name", `${data.firstName} ${data.lastName}`);
-      formData.append("email", data.email);
-      formData.append("firstName", data.firstName);
-      formData.append("lastName", data.lastName);
-      if (data.subject) formData.append("subject", data.subject);
-      if (data.phone) formData.append("phone", data.phone);
-      if (data.message) formData.append("message", data.message);
-
-      const res = await fetch("/api/submit.php", {
-        method: "POST",
-        body: formData,
+      const result = await submitToApi({
+        formType: "contact",
+        name: `${data.firstName} ${data.lastName}`,
+        email: data.email,
+        firstName: data.firstName,
+        lastName: data.lastName,
+        subject: data.subject || "",
+        phone: data.phone || "",
+        message: data.message || "",
       });
 
-      const result = await res.json();
-
-      if (!res.ok) {
-        throw new Error(result.error || "Failed to send message");
+      if (result.success === false) {
+        throw new Error(result.error);
       }
 
       setSuccess(true);

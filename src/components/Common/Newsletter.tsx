@@ -3,6 +3,8 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { newsletterSchema, type NewsletterFormData } from "@/lib/schemas";
+import { submitToApi } from "@/lib/submit-api";
+import { siteConfig } from "@/config/site";
 
 const Newsletter = () => {
   const [submitting, setSubmitting] = useState(false);
@@ -24,19 +26,13 @@ const Newsletter = () => {
     setSuccess(false);
 
     try {
-      const formData = new FormData();
-      formData.append("formType", "newsletter");
-      formData.append("email", data.email);
-
-      const res = await fetch("/api/submit.php", {
-        method: "POST",
-        body: formData,
+      const result = await submitToApi({
+        formType: "newsletter",
+        email: data.email,
       });
 
-      const result = await res.json();
-
-      if (!res.ok) {
-        throw new Error(result.error || "Failed to subscribe");
+      if (result.success === false) {
+        throw new Error(result.error);
       }
 
       setSuccess(true);
@@ -56,10 +52,10 @@ const Newsletter = () => {
           <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 px-6 sm:px-10 xl:px-14 py-12">
             <div className="max-w-[491px] w-full">
               <h2 className="max-w-[399px] text-[var(--brutal-black)] font-black text-lg sm:text-xl xl:text-heading-4 mb-3">
-                STAY IN ORBIT — LATEST TRENDS & OFFERS
+                STAY IN THE HUB — LATEST TRENDS & OFFERS
               </h2>
               <p className="text-[var(--brutal-black)] font-bold">
-                Subscribe for new arrivals, exclusive deals and discount codes at Metro Hub.
+                Subscribe for new arrivals, exclusive deals and discount codes at {siteConfig.brand.name}.
               </p>
             </div>
             <div className="max-w-[477px] w-full">
